@@ -10,6 +10,8 @@ import React, { useState } from "react";
 import hushhLogo from "../images/Hushhogo.png";
 import HushhTechNavDrawer from "../hushh-tech-nav-drawer/HushhTechNavDrawer";
 import { useStockQuotes, StockQuote } from "../../hooks/useStockQuotes";
+import { useAuthSession } from "../../auth/AuthSessionProvider";
+import { useLocation, Link } from "react-router-dom";
 
 /* ── Chip-based ticker component — matches Navbar design ── */
 const TickerChip = ({ quote, isLoading }: { quote: StockQuote; isLoading?: boolean }) => (
@@ -58,6 +60,11 @@ const HushhTechHeader: React.FC<HushhTechHeaderProps> = ({
   className = "",
 }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { status } = useAuthSession();
+  const isAuthenticated = status === "authenticated";
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname.toLowerCase() === path.toLowerCase();
 
   // Fetch real-time stock quotes (refreshes every 2 minutes)
   const { quotes, loading: quotesLoading, lastUpdated } = useStockQuotes(120000);
@@ -68,10 +75,10 @@ const HushhTechHeader: React.FC<HushhTechHeaderProps> = ({
       <header
         className={`fixed top-0 left-0 right-0 z-50 bg-white shadow-sm ${className}`}
       >
-        {/* ── Top bar: Logo + Hamburger ── */}
-        <div className="px-6 py-4 flex justify-between items-center">
+        {/* ── Top bar: Logo + Hamburger / Desktop Nav ── */}
+        <div className="px-6 py-4 flex justify-between items-center relative">
           {/* Logo + Brand */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.location.href='/'}>
             <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
               <img
                 src={hushhLogo}
@@ -80,26 +87,44 @@ const HushhTechHeader: React.FC<HushhTechHeaderProps> = ({
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-[18px] font-bold tracking-tight text-gray-900">
+              <span className="text-[18px] font-bold tracking-tight text-gray-900 leading-none">
                 hushh
               </span>
-              <span className="text-[11px] font-medium tracking-[0.08em] text-gray-400 uppercase">
+              <span className="text-[11px] font-medium tracking-[0.08em] text-gray-400 uppercase mt-0.5">
                 Technologies
               </span>
             </div>
           </div>
 
-          {/* Hamburger menu button */}
-          <button
-            onClick={() => setIsDrawerOpen(true)}
-            className="w-10 h-10 rounded-full bg-black flex items-center justify-center hover:bg-black/80 transition-colors"
-            aria-label="Open menu"
-            tabIndex={0}
-          >
-            <span className="material-symbols-outlined text-white !text-[1.2rem]">
-              menu
-            </span>
-          </button>
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2 mt-1">
+            <Link to="/" className={`px-5 py-2 rounded-full text-[15px] font-medium transition-colors ${isActive('/') ? 'bg-[#EAEAEA] text-black' : 'text-[#4B5563] hover:text-black'}`}>Home</Link>
+            <Link to="/philosophy" className={`px-4 py-2 rounded-full text-[15px] font-medium transition-colors ${isActive('/philosophy') || isActive('/about/philosophy') ? 'bg-[#EAEAEA] text-black' : 'text-[#4B5563] hover:text-black'}`}>Our Philosophy</Link>
+            <Link to="/discover-fund-a" className={`px-4 py-2 rounded-full text-[15px] font-medium transition-colors ${isActive('/discover-fund-a') ? 'bg-[#EAEAEA] text-black' : 'text-[#4B5563] hover:text-black'}`}>Fund A</Link>
+            <Link to="/community" className={`px-4 py-2 rounded-full text-[15px] font-medium transition-colors ${isActive('/community') ? 'bg-[#EAEAEA] text-black' : 'text-[#4B5563] hover:text-black'}`}>Community</Link>
+            <Link to="/Contact" className={`px-4 py-2 rounded-full text-[15px] font-medium transition-colors ${isActive('/Contact') ? 'bg-[#EAEAEA] text-black' : 'text-[#4B5563] hover:text-black'}`}>Contact</Link>
+            <Link to="/faq" className={`px-4 py-2 rounded-full text-[15px] font-medium transition-colors ${isActive('/faq') ? 'bg-[#EAEAEA] text-black' : 'text-[#4B5563] hover:text-black'}`}>FAQ</Link>
+          </nav>
+
+          {/* Hamburger menu button + Desktop Login */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => window.location.href = isAuthenticated ? '/profile' : '/login'}
+              className="hidden md:block px-6 py-2.5 rounded-full bg-black text-white text-[14px] font-medium hover:bg-black/90 transition-all"
+            >
+              {isAuthenticated ? 'Profile' : 'Log In'}
+            </button>
+            <button
+              onClick={() => setIsDrawerOpen(true)}
+              className="w-10 h-10 rounded-full bg-black flex items-center justify-center hover:bg-black/80 transition-colors md:hidden"
+              aria-label="Open menu"
+              tabIndex={0}
+            >
+              <span className="material-symbols-outlined text-white !text-[1.2rem]">
+                menu
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* ── Stock Ticker Strip — below header nav ── */}

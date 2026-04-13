@@ -9,7 +9,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useDiscoverFundALogic } from "./logic";
-import HushhTechBackHeader from "../../components/hushh-tech-back-header/HushhTechBackHeader";
+import HushhTechHeader from "../../components/hushh-tech-header/HushhTechHeader";
 import HushhTechCta, {
   HushhTechCtaVariant,
 } from "../../components/hushh-tech-cta/HushhTechCta";
@@ -25,7 +25,7 @@ const FieldRow = ({
   label: string;
   children: React.ReactNode;
 }) => (
-  <div className="group flex items-center justify-between border-b border-gray-200 py-4 hover:bg-gray-50/50 transition-colors -mx-6 px-6">
+  <div className="group flex items-center justify-between border-b border-gray-200 py-4 hover:bg-gray-50/50 transition-colors -mx-6 px-6 md:mx-0 md:px-0">
     <span className="text-sm text-gray-500 font-light">{label}</span>
     <div className="flex items-center gap-2 text-right">{children}</div>
   </div>
@@ -33,7 +33,7 @@ const FieldRow = ({
 
 /* ── section label (same as profile page) ── */
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[10px] uppercase tracking-[0.2em] text-gray-400 font-medium mt-10 mb-2">
+  <p className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-gray-400 font-medium mt-10 md:mt-2 mb-3">
     {children}
   </p>
 );
@@ -50,17 +50,17 @@ const FeatureCard = ({
   description: string;
   iconColor?: string;
 }) => (
-  <div className="flex items-start gap-4 border border-gray-200 rounded-2xl p-5 hover:border-gray-300 hover:bg-gray-50/50 transition-all">
+  <div className="flex items-start gap-4 border border-gray-200 rounded-2xl p-5 hover:border-gray-300 hover:bg-gray-50/50 transition-all h-full">
     <div className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center shrink-0 bg-white">
       <span className={`material-symbols-outlined ${iconColor} !text-[1.15rem]`}>
         {icon}
       </span>
     </div>
     <div className="flex-1 min-w-0">
-      <h3 className="text-[13px] font-semibold text-black leading-snug mb-1">
+      <h3 className="text-[13px] md:text-[15px] font-semibold text-black leading-snug mb-1 md:mb-2">
         {title}
       </h3>
-      <p className="text-[11px] text-gray-400 font-light leading-relaxed">
+      <p className="text-[11px] md:text-[13px] text-gray-500 font-light leading-relaxed">
         {description}
       </p>
     </div>
@@ -154,284 +154,292 @@ const FundA = () => {
   return (
     <div className="bg-white text-gray-900 min-h-screen antialiased flex flex-col selection:bg-hushh-blue selection:text-white">
       {/* ═══ Header ═══ */}
-      <HushhTechBackHeader
-        onBackClick={() => navigate("/")}
-        rightType="hamburger"
-      />
+      <HushhTechHeader />
 
       {/* ═══ Main ═══ */}
-      <main className="px-6 flex-grow max-w-md mx-auto w-full pb-32">
+      <main className="px-6 md:px-12 lg:px-20 flex-grow max-w-5xl lg:max-w-6xl mx-auto w-full pb-32">
         {/* ── Hero ── */}
-        <section className="pt-6 pb-8">
+        <section className="pt-8 pb-12 md:pt-16 md:pb-20 text-center">
           {/* pill badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-hushh-blue/20 rounded-full mb-6">
-            <span className="w-1.5 h-1.5 bg-hushh-blue rounded-full" />
-            <span className="text-[10px] tracking-[0.15em] uppercase font-medium text-hushh-blue">
+          <div className="inline-flex items-center gap-2 px-4 py-2 mt-4 border border-hushh-blue/20 rounded-full mb-8">
+            <span className="w-2 h-2 bg-hushh-blue rounded-full" />
+            <span className="text-[11px] tracking-[0.15em] uppercase font-semibold text-hushh-blue">
               Flagship Fund
             </span>
           </div>
 
           <h1
-            className="text-[2.75rem] leading-[1.1] font-normal text-black tracking-tight"
+            className="text-[2.75rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.05] font-normal text-black tracking-tight max-w-4xl mx-auto"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            {heroTitle} <br />
+            {heroTitle} <br className="hidden md:block" />
             <span className="text-gray-400 italic font-light">{heroSubtitle}</span>
           </h1>
 
-          <p className="text-[13px] text-gray-400 font-light mt-4 leading-relaxed max-w-xs">
+          <p className="text-[14px] md:text-[18px] text-gray-500 font-light mt-6 md:mt-8 leading-relaxed max-w-2xl mx-auto">
             {heroDescription}
           </p>
         </section>
 
-        {/* ── Target IRR (premium black card — like step-1 share class) ── */}
-        <section className="mb-8">
-          <div className="bg-ios-dark rounded-2xl p-6 text-center relative overflow-hidden">
+        {/* ── Target IRR (Massive Centered Card) ── */}
+        <section className="mb-16 md:mb-24">
+          <div className="bg-ios-dark rounded-[2.5rem] p-10 md:p-20 text-center relative overflow-hidden shadow-2xl">
             {/* subtle glow */}
-            <div className="absolute -top-8 -right-8 w-32 h-32 bg-hushh-blue/15 rounded-full blur-2xl" />
+            <div className="absolute -top-16 -right-16 w-64 h-64 bg-hushh-blue/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-ios-green/10 rounded-full blur-3xl pointer-events-none" />
+            
             <div className="relative z-10">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-3 font-medium">
+              <p className="text-[11px] md:text-[13px] uppercase tracking-[0.3em] text-gray-400 mb-4 md:mb-6 font-semibold">
                 {targetIRRLabel}
               </p>
               <p
-                className="text-[48px] leading-none font-medium text-ios-green mb-2"
+                className="text-[64px] md:text-[120px] leading-none font-medium text-ios-green mb-4 md:mb-6"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
                 {targetIRRValue}
               </p>
-              <p className="text-[13px] text-gray-400 mb-4">
+              <p className="text-[15px] md:text-[18px] text-gray-300 mb-6 md:mb-8 font-light">
                 {targetIRRPeriod}
               </p>
-              <p className="text-[9px] text-gray-600 italic max-w-[220px] mx-auto leading-relaxed">
+              <p className="text-[10px] md:text-[12px] text-gray-500 italic max-w-sm mx-auto leading-relaxed">
                 {targetIRRDisclaimer}
               </p>
             </div>
           </div>
         </section>
 
-        {/* ── Investment Philosophy ── */}
-        <SectionLabel>{philosophySectionTitle}</SectionLabel>
-        <div className="space-y-3 mb-2">
-          {philosophyCards.map((card) => (
-            <FeatureCard
-              key={card.title}
-              icon={PHILOSOPHY_ICONS[card.title] || "lightbulb"}
-              iconColor={PHILOSOPHY_COLORS[card.title] || "text-hushh-blue"}
-              title={card.title}
-              description={card.description}
-            />
-          ))}
-        </div>
+        {/* ── Content Grid for Data ── */}
+        <div className="grid grid-cols-1 flex flex-col gap-12 md:gap-20">
+          
+          {/* ── Investment Philosophy ── */}
+          <div>
+            <SectionLabel>{philosophySectionTitle}</SectionLabel>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-4">
+              {philosophyCards.map((card) => (
+                <FeatureCard
+                  key={card.title}
+                  icon={PHILOSOPHY_ICONS[card.title] || "lightbulb"}
+                  iconColor={PHILOSOPHY_COLORS[card.title] || "text-hushh-blue"}
+                  title={card.title}
+                  description={card.description}
+                />
+              ))}
+            </div>
+          </div>
 
-        {/* ── Sell the Wall Framework ── */}
-        <SectionLabel>
-          Our Edge —{" "}
-          <a
-            href={sellTheWallHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-hushh-blue underline decoration-hushh-blue/30 hover:decoration-hushh-blue transition-colors"
-          >
-            Sell the Wall
-          </a>{" "}
-          Framework
-        </SectionLabel>
-        <div className="space-y-3 mb-2">
-          {edgeCards.map((card) => (
-            <FeatureCard
-              key={card.title}
-              icon={EDGE_ICONS[card.title] || "auto_awesome"}
-              iconColor={EDGE_COLORS[card.title] || "text-hushh-blue"}
-              title={card.title}
-              description={card.description}
-            />
-          ))}
-        </div>
-
-        {/* ── Asset Focus ── */}
-        <SectionLabel>{assetFocusSectionTitle}</SectionLabel>
-        <p className="text-[11px] text-gray-400 font-light leading-relaxed mb-4">
-          {assetFocusDescription}
-        </p>
-        <div className="space-y-3 mb-2">
-          {assetPillars.map((pillar) => (
-            <FeatureCard
-              key={pillar.title}
-              icon={ASSET_ICONS[pillar.title] || "category"}
-              iconColor={ASSET_COLORS[pillar.title] || "text-hushh-blue"}
-              title={pillar.title}
-              description={pillar.description}
-            />
-          ))}
-        </div>
-
-        {/* ── Targeted Alpha Stack (FieldRow style) ── */}
-        <SectionLabel>{alphaStackSectionTitle}</SectionLabel>
-        <p className="text-[10px] text-gray-400 italic mb-1">
-          {alphaStackSubtitle}
-        </p>
-        <div className="mb-2">
-          {alphaStackRows.map((row) =>
-            row.isTotalRow ? (
-              <div
-                key={row.label}
-                className="flex items-center justify-between bg-ios-dark text-white rounded-2xl px-6 py-4 mt-3"
+          {/* ── Sell the Wall Framework ── */}
+          <div>
+            <SectionLabel>
+              Our Edge —{" "}
+              <a
+                href={sellTheWallHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-hushh-blue underline decoration-hushh-blue/30 hover:decoration-hushh-blue transition-colors"
               >
-                <span className="text-sm font-semibold">
-                  {row.label}
-                </span>
-                <span
-                  className="text-xl font-medium text-ios-green"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
-                >
-                  {row.value}
-                </span>
-              </div>
-            ) : (
-              <FieldRow key={row.label} label={row.label}>
-                <span className="text-sm font-semibold text-black">
-                  {row.value}
-                </span>
-              </FieldRow>
-            )
-          )}
-        </div>
+                Sell the Wall
+              </a>{" "}
+              Framework
+            </SectionLabel>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-4">
+              {edgeCards.map((card) => (
+                <FeatureCard
+                  key={card.title}
+                  icon={EDGE_ICONS[card.title] || "auto_awesome"}
+                  iconColor={EDGE_COLORS[card.title] || "text-hushh-blue"}
+                  title={card.title}
+                  description={card.description}
+                />
+              ))}
+            </div>
+          </div>
 
-        {/* ── Risk Management ── */}
-        <SectionLabel>{riskSectionTitle}</SectionLabel>
-        <div className="space-y-3 mb-2">
-          {riskCards.map((card) => (
-            <FeatureCard
-              key={card.title}
-              icon={RISK_ICONS[card.title] || "security"}
-              iconColor={RISK_COLORS[card.title] || "text-ios-green"}
-              title={card.title}
-              description={card.description}
-            />
-          ))}
-        </div>
+          {/* ── Asset Focus ── */}
+          <div>
+            <SectionLabel>{assetFocusSectionTitle}</SectionLabel>
+            <p className="text-[12px] md:text-[15px] text-gray-500 font-light leading-relaxed mb-6 max-w-3xl">
+              {assetFocusDescription}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              {assetPillars.map((pillar) => (
+                <FeatureCard
+                  key={pillar.title}
+                  icon={ASSET_ICONS[pillar.title] || "category"}
+                  iconColor={ASSET_COLORS[pillar.title] || "text-hushh-blue"}
+                  title={pillar.title}
+                  description={pillar.description}
+                />
+              ))}
+            </div>
+          </div>
 
-        {/* ── Key Terms (FieldRow style) ── */}
-        <SectionLabel>{keyTermsSectionTitle}</SectionLabel>
-        <p className="text-[10px] text-gray-400 italic mb-1">
-          {keyTermsSubtitle}
-        </p>
-
-        {/* First terms as FieldRows */}
-        <div className="mb-4">
-          {keyTerms.slice(0, 2).map((term) => (
-            <FieldRow key={term.title} label={term.title}>
-              <span className="text-[12px] font-medium text-black max-w-[180px] text-right leading-snug">
-                {term.content}
-              </span>
-            </FieldRow>
-          ))}
-        </div>
-
-        {/* Share Classes (compact cards) */}
-        <SectionLabel>Share Classes</SectionLabel>
-        <div className="space-y-3 mb-4">
-          {shareClasses.map((sc) => (
-            <div
-              key={sc.shareClass}
-              className="border border-gray-200 rounded-2xl p-5 hover:border-gray-300 transition-colors"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-ios-dark flex items-center justify-center">
-                    <span className="material-symbols-outlined text-white !text-[0.9rem]">
-                      account_balance_wallet
+          {/* ── Targeted Alpha Stack ── */}
+          <div className="max-w-4xl">
+            <SectionLabel>{alphaStackSectionTitle}</SectionLabel>
+            <p className="text-[11px] md:text-[13px] text-gray-400 italic mb-6">
+              {alphaStackSubtitle}
+            </p>
+            <div className="space-y-1">
+              {alphaStackRows.map((row) =>
+                row.isTotalRow ? (
+                  <div
+                    key={row.label}
+                    className="flex items-center justify-between bg-ios-dark text-white rounded-2xl px-6 md:px-8 py-5 md:py-6 mt-6 md:mt-8 shadow-xl"
+                  >
+                    <span className="text-sm md:text-lg font-semibold">
+                      {row.label}
+                    </span>
+                    <span
+                      className="text-2xl md:text-4xl font-medium text-ios-green"
+                      style={{ fontFamily: "'Playfair Display', serif" }}
+                    >
+                      {row.value}
                     </span>
                   </div>
-                  <span className="text-[13px] font-semibold text-black">
-                    {sc.shareClass}
-                  </span>
-                </div>
-                <span className="text-[11px] font-medium text-hushh-blue bg-hushh-blue/10 px-2.5 py-1 rounded-full">
-                  Min {sc.minInvestment}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <div className="text-center">
-                  <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-0.5">
-                    Mgmt
-                  </p>
-                  <p className="text-[12px] font-semibold text-black">
-                    {sc.managementFee}
-                  </p>
-                </div>
-                <div className="text-center">
-                  <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-0.5">
-                    Perf
-                  </p>
-                  <p className="text-[12px] font-semibold text-black">
-                    {sc.performanceFee}
-                  </p>
-                </div>
-                <div className="text-center">
-                  <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-0.5">
-                    Hurdle
-                  </p>
-                  <p className="text-[12px] font-semibold text-black">
-                    {sc.hurdleRate}
-                  </p>
-                </div>
+                ) : (
+                  <FieldRow key={row.label} label={row.label}>
+                    <span className="text-sm md:text-base font-semibold text-black">
+                      {row.value}
+                    </span>
+                  </FieldRow>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* ── Risk Management ── */}
+          <div>
+            <SectionLabel>{riskSectionTitle}</SectionLabel>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-4">
+              {riskCards.map((card) => (
+                <FeatureCard
+                  key={card.title}
+                  icon={RISK_ICONS[card.title] || "security"}
+                  iconColor={RISK_COLORS[card.title] || "text-ios-green"}
+                  title={card.title}
+                  description={card.description}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* ── Key Terms & Share Classes ── */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-6 flex flex-col gap-2">
+              <SectionLabel>{keyTermsSectionTitle}</SectionLabel>
+              <p className="text-[11px] md:text-[13px] text-gray-400 italic mb-4">
+                {keyTermsSubtitle}
+              </p>
+              <div className="mb-4">
+                {keyTerms.map((term) => (
+                  <FieldRow key={term.title} label={term.title}>
+                    <span className="text-[12px] md:text-[14px] font-medium text-black max-w-[200px] md:max-w-xs text-right leading-snug">
+                      {term.content}
+                    </span>
+                  </FieldRow>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Remaining terms */}
-        <div className="mb-6">
-          {keyTerms.slice(2).map((term) => (
-            <FieldRow key={term.title} label={term.title}>
-              <span className="text-[12px] font-medium text-black max-w-[180px] text-right leading-snug">
-                {term.content}
-              </span>
-            </FieldRow>
-          ))}
-        </div>
-
-        {/* ── Join / CTA ── */}
-        <section className="border-t border-gray-200 pt-8 mb-8">
-          <h2
-            className="text-[22px] font-medium text-black tracking-tight mb-2"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            {joinSectionTitle}
-          </h2>
-          <p className="text-[13px] text-gray-400 font-light leading-relaxed mb-8 max-w-xs">
-            {joinSectionDescription}
-          </p>
-
-          <div className="space-y-3">
-            <HushhTechCta
-              variant={HushhTechCtaVariant.BLACK}
-              onClick={handleCompleteProfile}
-            >
-              {joinButtonLabel}
-              <span className="material-symbols-outlined !text-[1.1rem]">
-                arrow_forward
-              </span>
-            </HushhTechCta>
-            <HushhTechCta
-              variant={HushhTechCtaVariant.WHITE}
-              onClick={() => navigate("/")}
-            >
-              Back to Home
-            </HushhTechCta>
+            <div className="lg:col-span-6 flex flex-col gap-2">
+              <SectionLabel>Share Classes</SectionLabel>
+              <div className="space-y-4 md:space-y-6 mt-4 md:mt-10">
+                {shareClasses.map((sc) => (
+                  <div
+                    key={sc.shareClass}
+                    className="border border-gray-200 rounded-2xl p-6 md:p-8 hover:border-gray-300 transition-colors bg-white shadow-sm"
+                  >
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-ios-dark flex items-center justify-center">
+                          <span className="material-symbols-outlined text-white !text-[1.1rem]">
+                            account_balance_wallet
+                          </span>
+                        </div>
+                        <span className="text-[15px] md:text-[18px] font-semibold text-black">
+                          {sc.shareClass}
+                        </span>
+                      </div>
+                      <span className="text-[12px] md:text-[13px] font-medium text-hushh-blue bg-hushh-blue/10 px-3 py-1.5 rounded-full">
+                        Min {sc.minInvestment}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="text-center rounded-xl bg-gray-50/50 py-3">
+                        <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">
+                          Mgmt
+                        </p>
+                        <p className="text-[14px] md:text-[16px] font-semibold text-black">
+                          {sc.managementFee}
+                        </p>
+                      </div>
+                      <div className="text-center rounded-xl bg-gray-50/50 py-3">
+                        <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">
+                          Perf
+                        </p>
+                        <p className="text-[14px] md:text-[16px] font-semibold text-black">
+                          {sc.performanceFee}
+                        </p>
+                      </div>
+                      <div className="text-center rounded-xl bg-gray-50/50 py-3">
+                        <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-1">
+                          Hurdle
+                        </p>
+                        <p className="text-[14px] md:text-[16px] font-semibold text-black">
+                          {sc.hurdleRate}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-        </section>
+
+          {/* ── Join / CTA (Centered) ── */}
+          <section className="border-t border-gray-200 pt-16 pb-8 text-center max-w-2xl mx-auto flex flex-col items-center">
+            <h2
+              className="text-[26px] md:text-[36px] font-medium text-black tracking-tight mb-4"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+            >
+              {joinSectionTitle}
+            </h2>
+            <p className="text-[14px] md:text-[16px] text-gray-500 font-light leading-relaxed mb-10 whitespace-pre-line">
+              {joinSectionDescription}
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-md">
+              <HushhTechCta
+                variant={HushhTechCtaVariant.BLACK}
+                onClick={handleCompleteProfile}
+              >
+                {joinButtonLabel}
+                <span className="material-symbols-outlined !text-[1.2rem]">
+                  arrow_forward
+                </span>
+              </HushhTechCta>
+              <HushhTechCta
+                variant={HushhTechCtaVariant.WHITE}
+                onClick={() => navigate("/")}
+              >
+                Back to Home
+              </HushhTechCta>
+            </div>
+          </section>
+
+        </div>
 
         {/* ── Disclaimer ── */}
-        <p
-          className="text-[9px] text-gray-400 text-center leading-relaxed italic max-w-xs mx-auto mb-4"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
-          Investing involves risk, including possible loss of principal. Past
-          performance does not guarantee future results. Hushh Technologies is an
-          SEC registered investment advisor.
-        </p>
+        <div className="mt-8 border-t border-gray-100 pt-8">
+          <p
+            className="text-[10px] md:text-[12px] text-gray-400 text-center leading-relaxed italic max-w-2xl mx-auto"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            Investing involves risk, including possible loss of principal. Past
+            performance does not guarantee future results. Hushh Technologies is an
+            SEC registered investment advisor.
+          </p>
+        </div>
       </main>
 
       {/* ═══ Footer Nav ═══ */}

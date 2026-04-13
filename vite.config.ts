@@ -62,6 +62,12 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:3000',
         changeOrigin: true,
+        bypass: (req, _res, _options) => {
+          // Do not proxy internal shared model imports so Vite can handle them natively
+          if (req.url && req.url.includes('/api/shared/')) {
+            return req.url;
+          }
+        }
       },
     },
   },
