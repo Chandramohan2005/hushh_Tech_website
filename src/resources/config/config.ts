@@ -46,7 +46,14 @@ export function buildClientConfig(
 export function createSupabaseClient(
   baseConfig: Pick<Config, "SUPABASE_URL" | "SUPABASE_ANON_KEY">
 ): SupabaseClient | undefined {
-  if (!baseConfig.SUPABASE_URL || !baseConfig.SUPABASE_ANON_KEY) {
+  if (
+    !baseConfig.SUPABASE_URL ||
+    !baseConfig.SUPABASE_ANON_KEY ||
+    baseConfig.SUPABASE_URL.includes("YOUR_PROJECT_REF") ||
+    baseConfig.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY") ||
+    baseConfig.SUPABASE_URL.includes("your_project_ref") ||
+    baseConfig.SUPABASE_ANON_KEY.includes("your_supabase_anon_key")
+  ) {
     return undefined;
   }
 
