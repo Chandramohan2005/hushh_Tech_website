@@ -6,7 +6,7 @@
  */
 import { useNavigate } from "react-router-dom";
 import { useCommunityPostLogic } from "./post-logic";
-import HushhTechBackHeader from "../../components/hushh-tech-back-header/HushhTechBackHeader";
+import HushhTechHeader from "../../components/hushh-tech-header/HushhTechHeader";
 import HushhTechCta, {
   HushhTechCtaVariant,
 } from "../../components/hushh-tech-cta/HushhTechCta";
@@ -39,10 +39,7 @@ export default function CommunityPostPage() {
     return (
       <div className="bg-white text-gray-900 min-h-screen antialiased flex flex-col selection:bg-hushh-blue selection:text-white">
         {/* Header */}
-        <HushhTechBackHeader
-          onBackClick={handleBack}
-          rightType="hamburger"
-        />
+        <HushhTechHeader />
 
         {/* Desktop: Full-screen iframe */}
         <div className="hidden md:block flex-1">
@@ -108,13 +105,10 @@ export default function CommunityPostPage() {
   return (
     <div className="bg-white text-gray-900 min-h-screen antialiased flex flex-col selection:bg-hushh-blue selection:text-white">
       {/* Header */}
-      <HushhTechBackHeader
-        onBackClick={handleBack}
-        rightType="hamburger"
-      />
+      <HushhTechHeader />
 
       {/* Post content */}
-      <main className="flex-1 max-w-[900px] mx-auto w-full px-4 md:px-8 py-6 md:py-10 pb-32">
+      <main className="flex-1 max-w-[900px] mx-auto w-full px-6 md:px-8 py-8 md:py-16 pb-32">
         <PostComponent />
       </main>
 

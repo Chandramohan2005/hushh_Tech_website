@@ -97,35 +97,35 @@ const STOCK_SHORT_SYMBOLS: Record<string, string> = {
   'SHEL': 'SHEL',
 };
 
-// Logo URLs for each stock
+// Logo URLs for each stock (Using Google Favicon to ensure real logos without ad-blocker/CORB issues)
 const STOCK_LOGOS: Record<string, string> = {
-  '2222.SR': 'https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Saudi_Aramco_logo.svg/1200px-Saudi_Aramco_logo.svg.png',
-  'GOOG': 'https://thumbs.dreamstime.com/b/google-logo-vector-format-white-background-illustration-407571048.jpg',
-  'AAPL': 'https://fabrikbrands.com/wp-content/uploads/Apple-Logo-History-1-1155x770.png',
-  'MSFT': 'https://static.vecteezy.com/system/resources/previews/027/127/473/non_2x/microsoft-logo-microsoft-icon-transparent-free-png.png',
-  'NVDA': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVEu8tfOJpA-vMjPqyI2gEyaDjTaI7tSJFzQ&s',
-  'AMZN': 'https://static.vecteezy.com/system/resources/previews/014/018/561/non_2x/amazon-logo-on-transparent-background-free-vector.jpg',
-  'BRK.B': 'https://www.shutterstock.com/shutterstock/photos/2378735305/display_1500/stock-vector-brk-letter-logo-design-on-a-white-background-or-monogram-logo-design-for-entrepreneur-and-business-2378735305.jpg',
-  'META': 'https://img.freepik.com/premium-vector/meta-company-logo_265339-667.jpg',
-  'JPM': 'https://e7.pngegg.com/pngimages/225/668/png-clipart-jpmorgan-chase-logo-bank-business-morgan-stanley-bank-text-logo.png',
-  '1398.HK': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Industrial_and_Commercial_Bank_of_China_logo.svg/2560px-Industrial_and_Commercial_Bank_of_China_logo.svg.png',
-  '601939.SS': 'https://upload.wikimedia.org/wikipedia/en/thumb/e/e1/China_Construction_Bank_logo.svg/1200px-China_Construction_Bank_logo.svg.png',
-  'XOM': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/ExxonMobil.svg/2560px-ExxonMobil.svg.png',
-  '601288.SS': 'https://upload.wikimedia.org/wikipedia/en/thumb/5/5a/Agricultural_Bank_of_China_logo.svg/1200px-Agricultural_Bank_of_China_logo.svg.png',
-  'TSM': 'https://upload.wikimedia.org/wikipedia/en/thumb/6/63/Tsmc.svg/1200px-Tsmc.svg.png',
-  '601988.SS': 'https://upload.wikimedia.org/wikipedia/en/thumb/d/d5/Bank_of_China_%28logo%29.svg/1200px-Bank_of_China_%28logo%29.svg.png',
-  'TM': 'https://global.toyota/pages/global_toyota/mobility/toyota-brand/emblem_001.jpg',
-  '0857.HK': 'https://upload.wikimedia.org/wikipedia/en/thumb/f/fc/PetroChina_logo.svg/1200px-PetroChina_logo.svg.png',
-  'WMT': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxwPUD4NGc7WTQVqDstT5ZPRQXm6ka0KTsmTsKfiY&usqp=CAE&s',
-  'TCEHY': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Tencent_Logo.svg/2560px-Tencent_Logo.svg.png',
-  'BAC': 'https://www.bankofamerica.com/content/images/ContextualSiteGraphics/Logos/en_US/logos/bac-logo-v2.png',
-  'EQNR': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Equinor_Logo.svg/2560px-Equinor_Logo.svg.png',
-  'JNJ': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/JohnsonandJohnsonLogo.svg/2560px-JohnsonandJohnsonLogo.svg.png',
-  'DTE.DE': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Deutsche_Telekom-Logo.svg/2560px-Deutsche_Telekom-Logo.svg.png',
-  'CMCSA': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Comcast_Logo.svg/2560px-Comcast_Logo.svg.png',
-  'UNH': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/UnitedHealth_Group_logo.svg/2560px-UnitedHealth_Group_logo.svg.png',
-  'HSBC': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/HSBC_logo_%282018%29.svg/2560px-HSBC_logo_%282018%29.svg.png',
-  'SHEL': 'https://upload.wikimedia.org/wikipedia/en/thumb/e/e8/Shell_logo.svg/1200px-Shell_logo.svg.png',
+  '2222.SR': 'https://www.google.com/s2/favicons?domain=aramco.com&sz=128',
+  'GOOG': 'https://www.google.com/s2/favicons?domain=google.com&sz=128',
+  'AAPL': 'https://www.google.com/s2/favicons?domain=apple.com&sz=128',
+  'MSFT': 'https://www.google.com/s2/favicons?domain=microsoft.com&sz=128',
+  'NVDA': 'https://www.google.com/s2/favicons?domain=nvidia.com&sz=128',
+  'AMZN': 'https://www.google.com/s2/favicons?domain=amazon.com&sz=128',
+  'BRK.B': 'https://www.google.com/s2/favicons?domain=berkshirehathaway.com&sz=128',
+  'META': 'https://www.google.com/s2/favicons?domain=meta.com&sz=128',
+  'JPM': 'https://www.google.com/s2/favicons?domain=jpmorganchase.com&sz=128',
+  '1398.HK': 'https://www.google.com/s2/favicons?domain=icbc.com.cn&sz=128',
+  '601939.SS': 'https://www.google.com/s2/favicons?domain=ccb.com&sz=128',
+  'XOM': 'https://www.google.com/s2/favicons?domain=corporate.exxonmobil.com&sz=128',
+  '601288.SS': 'https://www.google.com/s2/favicons?domain=abchina.com&sz=128',
+  'TSM': 'https://www.google.com/s2/favicons?domain=tsmc.com&sz=128',
+  '601988.SS': 'https://www.google.com/s2/favicons?domain=boc.cn&sz=128',
+  'TM': 'https://www.google.com/s2/favicons?domain=toyota.com&sz=128',
+  '0857.HK': 'https://www.google.com/s2/favicons?domain=petrochina.com.cn&sz=128',
+  'WMT': 'https://www.google.com/s2/favicons?domain=walmart.com&sz=128',
+  'TCEHY': 'https://www.google.com/s2/favicons?domain=tencent.com&sz=128',
+  'BAC': 'https://www.google.com/s2/favicons?domain=bankofamerica.com&sz=128',
+  'EQNR': 'https://www.google.com/s2/favicons?domain=equinor.com&sz=128',
+  'JNJ': 'https://www.google.com/s2/favicons?domain=jnj.com&sz=128',
+  'DTE.DE': 'https://www.google.com/s2/favicons?domain=telekom.com&sz=128',
+  'CMCSA': 'https://www.google.com/s2/favicons?domain=comcast.com&sz=128',
+  'UNH': 'https://www.google.com/s2/favicons?domain=unitedhealthgroup.com&sz=128',
+  'HSBC': 'https://www.google.com/s2/favicons?domain=hsbc.com&sz=128',
+  'SHEL': 'https://www.google.com/s2/favicons?domain=shell.com&sz=128',
 };
 
 export interface StockQuote {
@@ -185,7 +185,9 @@ export function useStockQuotes(refreshInterval = 120000) {
       setError(null);
 
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        throw new Error('VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY is not configured');
+        // Fallback gracefully without an unhandled thrown error
+        setLoading(false);
+        return;
       }
       
       // Call Supabase edge function

@@ -22,7 +22,7 @@ function readClientEnv(value: string | undefined, name: string, fallback = ""): 
     return value.trim();
   }
 
-  console.error(`[Config] Missing required client environment variable: ${name}`);
+  console.warn(`[Config] Missing client environment variable (some features may be disabled): ${name}`);
   return fallback;
 }
 

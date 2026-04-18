@@ -1,12 +1,12 @@
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { FiMenu, FiX, FiChevronDown, FiUser, FiTrash2, FiChevronDown as FiArrowDown } from "react-icons/fi";
+import { FiMenu, FiX } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { Image, useToast, useBreakpointValue, useDisclosure } from "@chakra-ui/react";
 import hushhLogo from "../components/images/Hushhogo.png";
 import LanguageSwitcher from "./LanguageSwitcher";
 import DeleteAccountModal from "./DeleteAccountModal";
-import { useStockQuotes, StockQuote, STOCK_LOGOS } from "../hooks/useStockQuotes";
+import { useStockQuotes, StockQuote } from "../hooks/useStockQuotes";
 import config from "../resources/config/config";
 import { useAuthSession } from "../auth/AuthSessionProvider";
 
@@ -46,21 +46,14 @@ const TickerChip = ({ quote, isLoading }: { quote: StockQuote; isLoading?: boole
 };
 
 export default function Navbar() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [toastShown, setToastShown] = useState(false);
   const previousUserIdRef = useRef<string | null>(null);
-  const [careerDropdownOpen, setCareerDropdownOpen] = useState(false);
-  const [mobileCareerDropdownOpen, setMobileCareerDropdownOpen] = useState(false);
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const { isOpen: isDeleteModalOpen, onOpen: onDeleteModalOpen, onClose: onDeleteModalClose } = useDisclosure();
   const navigate = useNavigate();
   const location = useLocation();
   const drawerRef = useRef<HTMLDivElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const careerDropdownRef = useRef<HTMLDivElement>(null);
-  const profileDropdownRef = useRef<HTMLDivElement>(null);
-  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
   const [hushhCoins, setHushhCoins] = useState<number | null>(null);
   const toast = useToast();
   const isMobile = useBreakpointValue({ base: true, lg: false });
@@ -161,24 +154,6 @@ export default function Navbar() {
 
   const isActive = (path: string) => location.pathname === path;
 
-  useEffect(() => {
-    // Handle click outside to close profile dropdown
-    const handleClickOutside = (event: MouseEvent) => {
-      if (profileDropdownRef.current && !profileDropdownRef.current.contains(event.target as Node)) {
-        setProfileDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
-  const toggleProfileDropdown = () => {
-    setProfileDropdownOpen((prev) => !prev);
-  };
-
   const handleAccountDeleted = () => {
     // Reset states immediately for proper UI update
     setToastShown(true); // Prevent welcome toast from showing
@@ -191,42 +166,27 @@ export default function Navbar() {
     }, 100);
   };
 
-  // Handle scroll to check if user reached bottom of menu
-  const handleMenuScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
-    const target = e.target as HTMLDivElement;
-    const isNearBottom = target.scrollHeight - target.scrollTop - target.clientHeight < 50;
-    setShowScrollIndicator(!isNearBottom);
-  }, []);
-
-  // Check if menu needs scroll indicator when drawer opens
-  useEffect(() => {
-    if (isOpen && scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      const needsScroll = container.scrollHeight > container.clientHeight;
-      setShowScrollIndicator(needsScroll);
-    }
-  }, [isOpen]);
 
   return (
     <>
       {/* Fixed Header with Navigation + Ticker - Light Theme */}
       <header className="fixed w-full z-[999] top-0">
         {/* Main Navigation Bar - Soft Light Background */}
-        <nav className="flex w-full items-center justify-between bg-[#F8F9FA] px-4 lg:px-8 h-16 border-b border-gray-200 transition-colors duration-300">
+        <nav className="flex w-full items-center justify-between bg-white px-4 lg:px-8 h-16 border-b border-gray-200 transition-colors duration-300">
           {/* Left: Brand Lockup */}
           <Link to="/" className="flex items-center gap-3">
-            {/* Hushh Logo Image in Circle with subtle gradient */}
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200/50 shadow-sm shrink-0 overflow-hidden">
-              <Image 
-                src={hushhLogo} 
-                alt="Hushh Logo" 
+            {/* Hushh Logo in circle */}
+            <div className="flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200/50 shadow-sm shrink-0 overflow-hidden">
+              <Image
+                src={hushhLogo}
+                alt="Hushh Logo"
                 className="w-7 h-7 object-contain"
               />
             </div>
-            {/* Brand Text - Stacked Layout */}
+            {/* Brand Text */}
             <div className="flex flex-col">
-              <h1 className="text-[18px] font-bold leading-none tracking-tight text-gray-900">Hushh</h1>
-              <span className="text-[13px] text-gray-500 font-medium mt-0.5">Technologies</span>
+              <h1 className="text-[17px] font-bold leading-none tracking-tight text-gray-900">Hushh</h1>
+              <span className="text-[12px] text-gray-500 font-medium mt-0.5">Technologies</span>
             </div>
           </Link>
 
@@ -234,14 +194,17 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-1">
             {primaryNavLinks.map(({ path, label }) => {
               const active = isActive(path);
+              const isFAQ = path === '/faq';
               return (
                 <button
                   key={path}
                   onClick={() => handleLinkClick(path)}
-                  className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                    active
-                      ? 'bg-[#2F80ED]/10 text-[#1f6cc7]'
-                      : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
+                  className={`px-4 py-2 text-[14px] font-medium transition-colors ${
+                    isFAQ
+                      ? 'rounded-full bg-[#E5F0FF] text-[#2F80ED] hover:bg-[#d6e8ff]'
+                      : active
+                        ? 'text-gray-900 font-semibold'
+                        : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   {label}
@@ -262,13 +225,13 @@ export default function Navbar() {
                   <>
                     <button
                       onClick={() => navigate('/hushh-user-profile')}
-                      className="hidden xl:inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                      className="hidden xl:inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-4 py-2 text-[14px] font-medium text-gray-700 hover:bg-gray-100 transition-colors"
                     >
                       {t('nav.viewProfile')}
                     </button>
                     <button
                       onClick={handleLogout}
-                      className="inline-flex items-center justify-center rounded-full bg-[#2F80ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f6cc7] transition-colors"
+                      className="inline-flex items-center justify-center rounded-full bg-[#2F80ED] px-5 py-2 text-[14px] font-semibold text-white hover:bg-[#1f6cc7] transition-colors shadow-sm"
                     >
                       {t('nav.logout')}
                     </button>
@@ -276,7 +239,7 @@ export default function Navbar() {
                 ) : (
                   <button
                     onClick={() => navigate('/Login')}
-                    className="inline-flex items-center justify-center rounded-full bg-[#2F80ED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1f6cc7] transition-colors"
+                    className="inline-flex items-center justify-center rounded-full bg-[#2F80ED] px-5 py-2 text-[14px] font-semibold text-white hover:bg-[#1f6cc7] transition-colors shadow-sm"
                   >
                     {t('nav.login')}
                   </button>

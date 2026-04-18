@@ -8,7 +8,7 @@
  *     onTabChange={(tab) => navigate(tab)}
  *   />
  */
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuthSession } from "../../auth/AuthSessionProvider";
 import {
@@ -78,6 +78,27 @@ const HushhTechFooter: React.FC<HushhTechFooterProps> = ({
   const { status } = useAuthSession();
   const isAuthenticated = status === "authenticated";
 
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Auto-hide when scrolling down past 30px, reveal when scrolling up
+      if (currentScrollY > lastScrollY && currentScrollY > 30) {
+        setIsVisible(false);
+      } else if (currentScrollY < lastScrollY) {
+        setIsVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   const tabs: FooterTabConfig[] = [
     { ...STATIC_TABS[0], path: "/" },
     { ...STATIC_TABS[1], path: "/discover-fund-a" },
@@ -92,11 +113,18 @@ const HushhTechFooter: React.FC<HushhTechFooterProps> = ({
     },
   ];
 
-  const resolvedActiveTab =
-    activeTab ??
-    (!isAuthenticated && isGuestAuthRoute(location.pathname)
-      ? HushhFooterTab.PROFILE
-      : undefined);
+  const autoDetectTab = () => {
+    const currentPath = location.pathname.toLowerCase();
+    const matchedTab = tabs.find(tab => {
+      if (tab.path === "/") return currentPath === "/";
+      return currentPath.startsWith(tab.path.toLowerCase());
+    });
+    if (matchedTab) return matchedTab.id;
+    if (!isAuthenticated && isGuestAuthRoute(currentPath)) return HushhFooterTab.PROFILE;
+    return undefined;
+  };
+
+  const resolvedActiveTab = activeTab ?? autoDetectTab();
 
   /** Handle tab click — use parent callback if provided, else navigate */
   const handleTabClick = (tab: FooterTabConfig) => {
@@ -148,7 +176,7 @@ const HushhTechFooter: React.FC<HushhTechFooterProps> = ({
 
   return (
     <div
-      className={`fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-4 pointer-events-none ${className}`}
+      className={`fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-4 pointer-events-none md:hidden transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "translate-y-full"} ${className}`}
     >
       <div className="relative max-w-md mx-auto pointer-events-auto">
         <div className="h-[72px] bg-[#050505] rounded-[2rem] flex items-center px-5 relative shadow-2xl">

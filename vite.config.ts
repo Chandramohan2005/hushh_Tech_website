@@ -41,18 +41,59 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: false,
     target: 'es2017',
-    chunkSizeWarningLimit: 5000,
+    chunkSizeWarningLimit: 2000,
     // Security: Strip ALL console statements in production builds
-    // Prevents exposure of tokens, financial data, and internal logs
     minify: 'terser',
     terserOptions: {
       compress: {
-        drop_console: true,     // Remove console.log, warn, error, etc.
-        drop_debugger: true,    // Remove debugger statements
+        drop_console: true,
+        drop_debugger: true,
         pure_funcs: ['console.log', 'console.warn', 'console.info', 'console.debug'],
+        // Additional compression
+        passes: 2,
+        unsafe_math: true,
       },
       format: {
-        comments: false,        // Remove all comments from output
+        comments: false,
+      },
+    },
+    rollupOptions: {
+      output: {
+        // Split heavy vendors into separate cacheable chunks
+        manualChunks(id) {
+          // React core — tiny, keep together
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+            return 'vendor-react';
+          }
+          // React Router
+          if (id.includes('node_modules/react-router')) {
+            return 'vendor-router';
+          }
+          // Chakra UI + Emotion (very large)
+          if (id.includes('@chakra-ui') || id.includes('@emotion')) {
+            return 'vendor-chakra';
+          }
+          // Framer Motion
+          if (id.includes('framer-motion')) {
+            return 'vendor-framer';
+          }
+          // Ant Design / Antd (large)
+          if (id.includes('node_modules/antd') || id.includes('@ant-design')) {
+            return 'vendor-antd';
+          }
+          // Recharts / D3
+          if (id.includes('recharts') || id.includes('d3-')) {
+            return 'vendor-charts';
+          }
+          // Supabase
+          if (id.includes('@supabase')) {
+            return 'vendor-supabase';
+          }
+          // All other node_modules go into a shared vendor chunk
+          if (id.includes('node_modules')) {
+            return 'vendor-misc';
+          }
+        },
       },
     },
   },
@@ -62,6 +103,12 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:3000',
         changeOrigin: true,
+        bypass: (req, _res, _options) => {
+          // Do not proxy internal shared model imports so Vite can handle them natively
+          if (req.url && req.url.includes('/api/shared/')) {
+            return req.url;
+          }
+        }
       },
     },
   },
